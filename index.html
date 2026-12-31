@@ -91,7 +91,7 @@ box-shadow:0 1px 2px #0006,0 22px 45px #000b,inset 0 0 50px #a0704033}
 <audio id="music" src="nhac.mp3" loop></audio>
 <script>
 // ===== SỬA Ở ĐÂY =====
-const LOI_CHUC="Chúc em yêu có một năm mới thật nhiều niềm vui, mọi điều đều suôn sẻ và gặp thật nhiều may mắn, hạnh phúc bên gia đình.";
+const LOI_CHUC="Chúc bé ý có một năm mới thật nhiều niềm vui, mọi điều đều suôn sẻ và gặp thật nhiều may mắn, hạnh phúc bên gia đình.";
 const ANH=["anh1.png","anh2.png","anh3.png","anh4.png","anh5.png"];
 // =====================
 const $=s=>document.querySelector(s),R=$('#rain'),F=$('#fx'),r=R.getContext('2d'),f=F.getContext('2d');
@@ -158,7 +158,7 @@ function vach(){const x=innerWidth/2,y=innerHeight/2,k=160/Math.min(innerWidth*.
 $('#lines').innerHTML=[-1,1].flatMap(a=>[-1,1].map(b=>`<line x1="${x}" y1="${y}" x2="${x+a*x}" y2="${y+b*x*k}"/>`)).join('')}
 vach();addEventListener('resize',vach);
 // ===== CÂU HIỆN Ở ĐOẠN CUỐI =====
-const CAU=['Có em, năm nào cũng là năm đẹp','Cảm ơn em đã đến bên anh','Năm mới mình vẫn nắm tay nhau nhé','Yêu Bé nhiều lắm ♥'];
+const CAU=['Có ý, năm nay là năm đẹp nhất','Cảm ơn ý đã đến bên tân','Năm mới mình vẫn nắm tay nhau nhe','Yêu Ý nhìuuuu lắm ♥'];
 let c=0;const cap=$('#cap');cap.textContent=CAU[0];
 setInterval(()=>{if(!G.classList.contains('on'))return;cap.classList.add('an');setTimeout(()=>{cap.textContent=CAU[c=(c+1)%CAU.length];cap.classList.remove('an')},800)},3800);
 for(let i=0;i<16;i++){const e=document.createElement('i'),h=i<8;e.className=h?'fly':'petal';if(h){e.textContent='♥';e.style.fontSize=12+Math.random()*22+'px'}
