@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=EB+Garamond:wght@500&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#0a0006;color:#fff;font-family:'EB Garamond',serif;touch-action:manipulation}
+canvas,.scr{position:fixed;inset:0;width:100%;height:100%}
+.scr{display:none;place-items:center;z-index:2}
+.on{display:grid}
+button{font:inherit;color:#fff;background:none;border:0;cursor:pointer}
+.ic{position:fixed;z-index:9;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid #ff8fd0;background:#2a001899}
+#env{width:min(72vw,340px);aspect-ratio:3/2;position:relative;border-radius:10px;background:linear-gradient(#e0177f,#8a0a4c);box-shadow:0 0 45px #ff2d9b88;animation:f 2.5s ease-in-out infinite}
+#env:before{content:"";position:absolute;inset:0;background:linear-gradient(#ff58ad,#b8106a);clip-path:polygon(0 0,100% 0,50% 62%);filter:brightness(1.15)}
+#env span{position:absolute;top:115%;left:0;right:0;font-size:18px}
+@keyframes f{50%{transform:translateY(-10px)}}
+#card{width:min(86vw,560px);max-height:80vh;overflow:auto;padding:32px;border-radius:22px;border:1.5px solid #ff7cc4;background:linear-gradient(135deg,#7a0f48ee,#2b031bee);box-shadow:0 0 40px #ff2d9b77}
+#card h1{font:500 clamp(34px,7vw,52px)/1.15 'Dancing Script',cursive;color:#ffd3ea;max-width:8em;margin-bottom:16px}
+#msg{font-size:20px;line-height:1.55;min-height:6em}
+#next{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom))}
+#gal{perspective:600px;overflow:hidden;background:radial-gradient(circle,#ff2d9baa,#3a0022aa 18%,#0a0006dd 60%)}
+#world{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.p{position:absolute;width:220px;height:310px;margin:-155px 0 0 -110px;border:3px solid #ff5fb4;box-shadow:0 0 24px #ff2d9b;background:#3a0525 center/cover;display:grid;place-items:center;cursor:pointer;-webkit-box-reflect:below 8px linear-gradient(transparent 65%,#0004)}
+#zoom{z-index:5;background:#000b}
+#zoom div{width:min(80vw,52vh);aspect-ratio:5/7;border:3px solid #ff5fb4;box-shadow:0 0 40px #ff2d9b;background:center/cover}
+#pause{right:62px;display:none}
+
+/* Phong thư */
+#env{border:1.5px solid #ff9ad2;perspective:800px}
+#env:before{transform-origin:top;transition:transform .7s;z-index:1}
+#env:after{content:"♥";position:absolute;z-index:2;left:50%;top:62%;transform:translate(-50%,-50%);width:54px;height:54px;line-height:54px;border-radius:50%;font-size:28px;background:radial-gradient(circle at 35% 30%,#ff9ad2,#c2126b);box-shadow:0 4px 14px #0008;transition:opacity .3s}
+#env.open{animation:none}#env.open:before{transform:rotateX(180deg)}#env.open:after{opacity:0}
+/* Tờ thư */
+#letter{perspective:900px}
+#card{position:relative;width:min(88vw,600px);padding:40px 34px 46px;border:1.5px solid #ff9ad2;border-radius:24px;background:radial-gradient(circle at 0 0,#a3145fee,transparent 65%),linear-gradient(150deg,#5c0a37f2,#24021af7);box-shadow:0 0 18px #ff5fb4aa,0 0 70px #ff2d9b66,inset 0 0 40px #ff2d9b33}
+.on #card{animation:vao .8s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes vao{from{opacity:0;transform:translateY(60px) rotateX(35deg) scale(.7)}}
+#card h1{color:#ffe0f0;text-shadow:0 0 16px #ff5fb4}
+#msg{font-size:clamp(19px,4.6vw,23px);line-height:1.7;text-shadow:0 1px 4px #000}
+#card:after{content:"♥";position:absolute;right:26px;bottom:14px;font-size:30px;color:#ff7cc4;text-shadow:0 0 14px #ff2d9b}
+.ic{background:#2a0018cc;box-shadow:0 0 12px #ff2d9b}
+/* Đường hầm ảnh */
+#gal{background:radial-gradient(circle,#ffc2e4 0,#ff2d9bcc 3%,#8a0a5088 14%,transparent 40%),radial-gradient(ellipse at 50% 100%,#4a0630,#0a0006 70%);perspective:600px}
+#lines,.spark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lines{stroke:#ff6fc0;stroke-width:1.5;filter:drop-shadow(0 0 6px #ff2d9b)}
+.spark{background-image:radial-gradient(#fff 1px,transparent 2px),radial-gradient(#ff8fd0 1.5px,transparent 3px);background-size:97px 113px,61px 71px;animation:lap 2s ease-in-out infinite alternate;opacity:.6}
+@keyframes lap{to{opacity:.15}}
+.p{border:2px solid #ff9ad2;border-radius:8px;box-shadow:0 0 12px #ff5fb4,0 0 40px #ff2d9b99}
+#zoom{background:#0a0006cc;backdrop-filter:blur(5px);perspective:900px}
+#zoom div{border-radius:14px;box-shadow:0 0 25px #ff5fb4,0 0 90px #ff2d9b}
+#zoom.on div{animation:vao .5s ease-out}
+
+/* Giấy thật: màu lì, bóng đổ mềm, không viền phát sáng */
+#env{border:0;border-radius:4px;background:#c9798f;box-shadow:0 18px 30px #000a}
+#env:before{background:#d98ea2;filter:drop-shadow(0 3px 3px #0005)}
+#env:after{background:#8c1c32;box-shadow:inset 0 0 0 4px #7a1529,inset 0 0 0 6px #a53448,0 3px 6px #0007;color:#e7b7bd;font-size:24px}
+#card{width:min(88vw,520px);padding:42px 34px 54px;border:0;border-radius:3px;color:#4a2c2a;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),#f6ecdd;
+box-shadow:0 1px 2px #0006,0 22px 45px #000b,inset 0 0 50px #a0704033}
+#card h1{color:#8c1c32;text-shadow:none;max-width:none;text-align:center;font-size:clamp(30px,8vw,44px)}
+#msg{font:500 clamp(21px,5.4vw,26px)/36px 'Dancing Script',cursive;text-shadow:none;min-height:216px;background:repeating-linear-gradient(transparent 0 35px,#8c1c3226 35px 36px)}
+#card:after{content:"♥";color:#8c1c32;text-shadow:none;font-size:24px;right:30px;bottom:18px}
+
+/* Lãng mạn đoạn cuối */
+.fly{position:absolute;bottom:-40px;z-index:3;pointer-events:none;color:#ff7cc4;text-shadow:0 0 10px #ff2d9b;animation:bay linear infinite}
+@keyframes bay{0%{transform:translate(0,0) rotate(-20deg);opacity:0}15%{opacity:.9}50%{transform:translate(30px,-55vh) rotate(20deg)}100%{transform:translate(-20px,-110vh) rotate(-20deg);opacity:0}}
+.petal{position:absolute;top:-30px;z-index:3;pointer-events:none;width:12px;height:16px;border-radius:80% 0 80% 0;background:#ffb3d1;animation:roi linear infinite}
+@keyframes roi{to{transform:translate(90px,112vh) rotate3d(1,1,1,720deg)}}
+#cap{position:absolute;left:0;right:0;bottom:calc(5vh + env(safe-area-inset-bottom));z-index:4;text-align:center;pointer-events:none;font:500 clamp(24px,7vw,40px)/1.4 'Dancing Script',cursive;color:#ffe0f0;text-shadow:0 0 14px #ff2d9b,0 2px 4px #000;transition:opacity .8s,transform .8s}
+#cap.an{opacity:0;transform:translateY(14px)}
+.p{animation:tho 3s ease-in-out infinite}
+@keyframes tho{50%{box-shadow:0 0 22px #ff9ad2,0 0 70px #ff2d9b}}
+
+/* Giảm lag */
+.p{animation:none!important;box-shadow:0 0 12px #ff5fb4!important;-webkit-box-reflect:unset;will-change:transform;overflow:hidden}
+.p canvas{position:static;width:100%;height:100%}
+#lines{filter:none}.spark{animation:none}#zoom{backdrop-filter:none}
+.fly,.petal{text-shadow:none;will-change:transform}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas><canvas id="fx"></canvas>
+<div class="scr" id="start"><button style="font-size:24px;margin-top:40vh">Chạm để bắt đầu</button></div>
+<div class="scr" id="mail"><button id="env" aria-label="Mở thư"><span>— Chạm để mở thư —</span></button></div>
+<div class="scr" id="letter"><div id="card"><h1>Happy New Year 2027</h1><p id="msg"></p></div><button class="ic" id="x" aria-label="Đóng">✕</button><button class="ic" id="next" aria-label="Xem ảnh" style="top:auto">➜</button></div>
+<div class="scr" id="gal"><svg id="lines"></svg><div class="spark"></div><div id="world"></div><div id="cap"></div><button class="ic" id="pause" aria-label="Tạm dừng">❚❚</button><button class="ic" id="back" aria-label="Đóng">✕</button></div>
+<div class="scr" id="zoom"><div></div></div>
+<audio id="music" src="nhac.mp3" loop></audio>
+<script>
+// ===== SỬA Ở ĐÂY =====
+const LOI_CHUC="Chúc em yêu có một năm mới thật nhiều niềm vui, mọi điều đều suôn sẻ và gặp thật nhiều may mắn, hạnh phúc bên gia đình.";
+const ANH=["anh1.png","anh2.png","anh3.png","anh4.png","anh5.png"];
+// =====================
+const $=s=>document.querySelector(s),R=$('#rain'),F=$('#fx'),r=R.getContext('2d'),f=F.getContext('2d');
+let W,H,drops=[],parts=[];
+function size(){W=R.width=F.width=innerWidth;H=R.height=F.height=innerHeight;drops=Array.from({length:Math.ceil(W/14)},()=>Math.random()*H/16)}
+size();onresize=size;
+setInterval(()=>{if($('#gal')&&$('#gal').classList.contains('on'))return;r.fillStyle='rgba(10,0,6,.07)';r.fillRect(0,0,W,H);r.font='bold 15px monospace';
+drops.forEach((y,i)=>{r.fillStyle=Math.random()<.04?'#ffd0ea':'#ff2d9b';r.fillText('HAPPYNEWYEAR'[Math.random()*12|0],i*14,y*16);drops[i]=y*16>H&&Math.random()>.9?0:y+1})},80);
+
+function words(lines){
+ const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ g.font='700 100px Oswald,sans-serif';
+ const s=Math.min(100*W*.86/Math.max(...lines.map(t=>g.measureText(t).width)),H*.28,H*.7/(lines.length*1.3));
+ g.font=`700 ${s}px Oswald,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';
+ lines.forEach((t,i)=>g.fillText(t,W/2,H/2+(i-(lines.length-1)/2)*s*1.3));
+ const d=g.getImageData(0,0,W,H).data,pts=[],step=Math.max(5,W/160|0);
+ for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);
+ parts=pts.map(([x,y],i)=>{const p=parts[i]||{x:Math.random()*W,y:Math.random()*H};p.tx=x;p.ty=y;p.s=step;return p});
+}
+(function draw(){f.clearRect(0,0,W,H);f.fillStyle='#ff6ac4';
+ for(const p of parts){p.x+=(p.tx-p.x)*.14;p.y+=(p.ty-p.y)*.14;f.fillRect(p.x,p.y,p.s,p.s)}
+ requestAnimationFrame(draw)})();
+
+const show=id=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id))};
+const wait=ms=>new Promise(o=>setTimeout(o,ms));
+show('start');
+$('#start').onclick=async()=>{
+ show();$('#music').play().catch(()=>{});
+ await document.fonts.load('700 100px Oswald','Năm Mới Vui Vẻ Nha Bé Yêu Của Tânn 3').catch(()=>{});
+ for(const n of '321'){words([n]);await wait(1000)}
+ words(['HAPPY','NEW YEAR']);await wait(2800);
+ words(['Năm Mới','Vui Vẻ Nha','Bé Yêu','Của Tânn']);await wait(3800);
+ parts.forEach(p=>{p.tx=Math.random()*W;p.ty=H+Math.random()*H});await wait(900);
+ parts=[];show('mail');
+};
+let typing;
+$('#env').onclick=async()=>{const v=$('#env');if(v.classList.contains('open'))return;v.classList.add('open');await wait(800);v.classList.remove('open');$('#msg').textContent='';show('letter');let i=0;clearInterval(typing);typing=setInterval(()=>{$('#msg').textContent=LOI_CHUC.slice(0,++i);if(i>=LOI_CHUC.length)clearInterval(typing)},45)};
+$('#x').onclick=()=>show('mail');
+
+const N=14,GAP=260,L=N/2*GAP;let z=0,paused=false,drag=null,moved=0;
+const cards=Array.from({length:N},(_,i)=>{
+ const e=document.createElement('div'),k=i%ANH.length,url=ANH[k];
+ e.className='p';e.textContent=url;e.dataset.url=url;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=330;c.height=465;const k=Math.max(330/img.width,465/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(330-w)/2,(465-h)/2,w,h);e.textContent='';e.append(c)};img.src=url;
+ e.onclick=()=>{if(moved>8)return;$('#zoom div').style.backgroundImage=`url("${e.dataset.url}")`;$('#zoom').classList.add('on')};
+ $('#world').append(e);return e});
+(function run(){
+ if(!$('#gal').classList.contains('on'))return requestAnimationFrame(run);
+ if(!paused&&drag===null&&!$('#zoom').classList.contains('on'))z+=2.2;
+ const side=Math.min(W*.42,430);
+ cards.forEach((e,i)=>{const d=(((i>>1)*GAP-z)%L+L)%L,left=i%2===0;
+  e.style.transform=`translate3d(${left?-side:side}px,0,${350-d}px) rotateY(${left?68:-68}deg)`;
+  e.style.opacity=Math.min(1,(L-d)/600,d/150)});
+ requestAnimationFrame(run)})();
+const G=$('#gal');G.style.touchAction='none';
+G.onpointerdown=e=>{drag=e.clientX+e.clientY;moved=0};
+G.onpointermove=e=>{if(drag===null)return;const n=e.clientX+e.clientY;z-=(n-drag)*3;moved+=Math.abs(n-drag);drag=n};
+onpointerup=onpointercancel=()=>drag=null;
+$('#next').onclick=()=>{show('gal');$('#pause').style.display='block'};
+$('#back').onclick=()=>show('letter');
+$('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'▶':'❚❚'};
+$('#zoom').onclick=()=>$('#zoom').classList.remove('on');
+function vach(){const x=innerWidth/2,y=innerHeight/2,k=160/Math.min(innerWidth*.42,430);
+$('#lines').innerHTML=[-1,1].flatMap(a=>[-1,1].map(b=>`<line x1="${x}" y1="${y}" x2="${x+a*x}" y2="${y+b*x*k}"/>`)).join('')}
+vach();addEventListener('resize',vach);
+// ===== CÂU HIỆN Ở ĐOẠN CUỐI =====
+const CAU=['Có em, năm nào cũng là năm đẹp','Cảm ơn em đã đến bên anh','Năm mới mình vẫn nắm tay nhau nhé','Yêu Bé nhiều lắm ♥'];
+let c=0;const cap=$('#cap');cap.textContent=CAU[0];
+setInterval(()=>{if(!G.classList.contains('on'))return;cap.classList.add('an');setTimeout(()=>{cap.textContent=CAU[c=(c+1)%CAU.length];cap.classList.remove('an')},800)},3800);
+for(let i=0;i<16;i++){const e=document.createElement('i'),h=i<8;e.className=h?'fly':'petal';if(h){e.textContent='♥';e.style.fontSize=12+Math.random()*22+'px'}
+e.style.left=Math.random()*100+'%';e.style.animationDuration=6+Math.random()*7+'s';e.style.animationDelay=-Math.random()*12+'s';G.append(e)}
+// Chạm vào khoảng trống để bắn tim
+G.addEventListener('click',v=>{if(v.target.closest('.p,button'))return;for(let i=0;i<10;i++){const e=document.createElement('b');e.textContent='♥';
+e.style.cssText=`position:fixed;z-index:8;pointer-events:none;color:#ff6ac4;font-size:22px;left:${v.clientX}px;top:${v.clientY}px`;document.body.append(e);
+e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.random()*180-90}px,${Math.random()*180-110}px) scale(1.6)`,opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>e.remove()}});
+</script>
+</body>
+</html>
